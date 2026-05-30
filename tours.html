@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tours & Experiences | WildPath Adventures</title>
+<meta name="description" content="Explore WildPath Adventures' full range of Kenya tours: safaris, treks, beach holidays, cycling adventures and custom packages.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tours.css">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="navbar-logo">
+    <div class="logo-icon">🦁</div>
+    WildPath Adventures
+  </a>
+  <ul class="navbar-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="tours.html" class="active">Tours</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="#" class="nav-book-btn" onclick="openModal('tourBookModal');return false;">Book Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+  <a href="index.html">Home</a>
+  <a href="tours.html">Tours</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="#" class="btn-primary" style="margin-top:10px;" onclick="document.getElementById('mobileNav').classList.remove('open');openModal('tourBookModal');return false;">Book Now</a>
+</div>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg" style="background-image:url('5big.jpg')"></div>
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="section-label" style="color:var(--gold-light);justify-content:center;">Discover Kenya</div>
+    <h1>Our Tours & Experiences</h1>
+    <p>Professional, safe, and unforgettable adventures across Kenya's most spectacular landscapes.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px;">
+      <a href="#safari-tours" class="btn-primary">View Safaris</a>
+      <a href="index.html" class="btn-outline">← Back to Home</a>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER TABS -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <button class="filter-btn active" data-filter="all">All Tours</button>
+    <button class="filter-btn" data-filter="safari">Safaris</button>
+    <button class="filter-btn" data-filter="trek">Treks</button>
+    <button class="filter-btn" data-filter="beach">Beach</button>
+    <button class="filter-btn" data-filter="cycling">Cycling</button>
+    <button class="filter-btn" data-filter="custom">Custom</button>
+  </div>
+</div>
+
+<!-- ALL TOURS GRID -->
+<section class="section" id="safari-tours" style="background:var(--warm-grey);">
+  <div class="section-inner">
+    <div class="tours-full-grid" id="toursGrid">
+
+      <!-- Maasai Mara -->
+      <div class="tour-full-card reveal" data-cat="safari">
+        <div class="tfc-img-wrap">
+          <img src="maasaimara.jpg" alt="Maasai Mara" onerror="this.src='https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&q=80'">
+          <span class="tfc-badge popular">Most Popular</span>
+        </div>
+        <div class="tfc-body">
+          <div class="tfc-tags">
+            <span class="badge badge-gold">🦁 Safari</span>
+            <span class="badge badge-forest">3–7 Days</span>
+          </div>
+          <h3>Maasai Mara Safari</h3>
+          <p>Witness the world-famous Great Migration and track all Big Five in Kenya's most iconic reserve. Expert guides, luxury tented camps, dawn and dusk game drives.</p>
+          <ul class="tfc-includes">
+            <li>✅ Park entry fees</li>
+            <li>✅ Professional guide</li>
+            <li>✅ 4×4 game drive vehicle</li>
+            <li>✅ Accommodation options available</li>
+          </ul>
+          <div class="tfc-footer">
+            <div class="tfc-price">From <strong>$350</strong><span>/person</span></div>
+            <button class="btn-primary" onclick="openTourModal('Maasai Mara Safari')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Amboseli -->
+      <div class="tour-full-card reveal delay-1" data-cat="safari">
+        <div class="tfc-img-wrap">
+          <img src="rephant.jpg" alt="Amboseli" onerror="this.src='https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=600&q=80'">
+        </div>
+        <div class="tfc-body">
+          <div class="tfc-tags">
+            <span class="badge badge-gold">🐘 Safari</span>
+            <span class="badge badge-forest">2–4 Days</span>
+          </div>
+          <h3>Amboseli Safari</h3>
+          <p>Photograph elephants against the majestic backdrop of Mount Kilimanjaro. Amboseli is Kenya's most photogenic national park.</p>
+          <ul class="tfc-includes">
+            <li>✅ Park entry fees</li>
+            <li>✅ Professional guide</li>
+            <li>✅ Transport from Nairobi</li>
+            <li>✅ Optional orphanage visit +$30</li>
+          </ul>
+          <div class="tfc-footer">
+            <div class="tfc-price">From <strong>$250</strong><span>/person</span></div>
+            <button class="btn-primary" onclick="openTourModal('Amboseli Safari')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lake Nakuru -->
+      <div class="tour-full-card reveal delay-2" data-cat="safari">
+        <div class="tfc-img-wrap">
+          <img src="flamingo.jpg" alt="Lake Nakuru" onerror="this.src='https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=600&q=80'">
+        </div>
+        <div class="tfc-body">
+          <div class="tfc-tags">
+            <span class="badge badge-gold">🦩 Safari</span>
+            <span class="badge badge-forest">1–2 Days</span>
+          </div>
+          <h3>Lake Nakuru Safari</h3>
+          <p>Famous for its spectacular flamingo flocks and rhino sanctuary. Easily combined with a Masai Mara safari for a classic Kenya circuit.</p>
+          <ul class="tfc-includes">
+            <li>✅ Park entry fees</li>
+            <li>✅ Professional guide</li>
+            <li>✅ Game drives</li>
+          </ul>
+          <div class="tfc-footer">
+            <div class="tfc-price">From <strong>$180</strong><span>/person</span></div>
+            <button class="btn-primary" onclick="openTourModal('Lake Nakuru Safari')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nairobi NP -->
+      <div class="tour-full-card reveal" data-cat="safari">
+        <div class="tfc-img-wrap">
+          <img src="ion.jpg" alt="Nairobi National Park" onerror="this.src='https://images.unsplash.com/photo-1535941339077-2dd1c7963098?w=600&q=80'">
+        </div>
+        <div class="tfc-body">
+          <div class="tfc-tags">
+            <span class="badge badge-gold">🦒 Safari</span>
+            <span class="badge badge-forest">Half / Full Day</span>
+          </div>
+          <h3>Nairobi National Park</h3>
+          <p>The world's only national park inside a capital city — spot lions, rhinos and giraffes against the Nairobi skyline. Perfect for short-stay visitors.</p>
+          <ul class="tfc-includes">
+            <li>✅ Park entry fees</li>
+            <li>✅ Guide & 4×4</li>
+            <li>✅ City hotel pickup</li>
+          </ul>
+          <div class="tfc-footer">
+            <div class="tfc-price">From <strong>$150</strong><span>/person</span></div>
+            <button class="btn-primary" onclick="openTourModal('Nairobi National Park')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mt Kenya -->
+      <div class="tour-full-card reveal delay-1" data-cat="trek">
+        <div class="tfc-img-wrap">
+          <img src="mt kenya.jpg" alt="Mt Kenya Trek" onerror="this.src='https://images.unsplash.com/photo-1605640840605-14ac1855827b?w=600&q=80'">
+          <span class="tfc-badge adventure">Adventure</span>
+        </div>
+        <div class="tfc-body">
+          <div class="tfc-tags">
+            <span class="badge badge-gold">🏔️ Trek</span>
+            <span class="badge badge-forest">3–5 Days</span>
+          </div>
+          <h3>Mt Kenya Trek</h3>
+          <p>Summit Africa's second-highest peak. Trek through cloud forest, moorland, and glacial zones with certified mountain guides. Multiple routes for all fitness levels.</p>
+          <ul class="tfc-includes">
+            <li>✅ Park entry & mountain fees</li>
+            <li>✅ Certified mountain guide</li>
+            <li>✅ Camping equipment</li>
+            <li>✅ Meals on mountain</li>
+          </ul>
+          <div class="tfc-footer">
+            <div class="tfc-price">From <strong>$280</strong><span>/person</span></div>
+            <button class="btn-primary" onclick="openTourModal('Mt Kenya Trek')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diani Beach -->
+      <div class="tour-full-card reveal delay-2" data-cat="beach">
+        <div class="tfc-img-wrap">
+          <img src="diani.jpg" alt="Diani Beach" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80'">
+        </div>
+        <div class="tfc-body">
+          <div class="tfc-tags">
+            <span class="badge badge-gold">🏖️ Beach</span>
+            <span class="badge badge-forest">2–5 Days</span>
+          </div>
+          <h3>Diani Beach Escape</h3>
+          <p>Kenya's most beautiful beach destination — powdery white sand, turquoise ocean, snorkeling, diving, and water sports. Perfect family or romantic getaway.</p>
+          <ul class="tfc-includes">
+            <li>✅ Return transport from Nairobi</li>
+            <li>✅ Hotel / beach cottage options</li>
+            <li>✅ Beach activities guidance</li>
+          </ul>
+          <div class="tfc-footer">
+            <div class="tfc-price">From <strong>$200</strong><span>/person</span></div>
+            <button class="btn-primary" onclick="openTourModal('Diani Beach Escape')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cycling -->
+      <div class="tour-full-card reveal" data-cat="cycling">
+        <div class="tfc-img-wrap">
+          <img src="path.jpg" alt="Cycling Adventure" onerror="this.src='https://images.unsplash.com/photo-1520637836862-4d197d17c93a?w=600&q=80'">
+        </div>
+        <div class="tfc-body">
+          <div class="tfc-tags">
+            <span class="badge badge-gold">🚴 Cycling</span>
+            <span class="badge badge-forest">Half / Full Day</span>
+          </div>
+          <h3>Cycling Adventure Tours</h3>
+          <p>Guided e-bike tours through Karura Forest, Ngong Hills, Tigoni Tea Trails, and city routes. Great for families, corporates, and weekend explorers.</p>
+          <ul class="tfc-includes">
+            <li>✅ Electric bicycle rental</li>
+            <li>✅ Safety helmet & gear</li>
+            <li>✅ Expert guide</li>
+            <li>✅ Water & snacks</li>
+          </ul>
+          <div class="tfc-footer">
+            <div class="tfc-price">From <strong>$40</strong><span>/person</span></div>
+            <button class="btn-primary" onclick="openTourModal('Cycling Adventure')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom -->
+      <div class="tour-full-card reveal delay-1" data-cat="custom">
+        <div class="tfc-img-wrap">
+          <img src="land cruiser.jpg" alt="Custom Safari" onerror="this.src='https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=600&q=80'">
+          <span class="tfc-badge custom">Bespoke</span>
+        </div>
+        <div class="tfc-body">
+          <div class="tfc-tags">
+            <span class="badge badge-gold">✨ Custom</span>
+            <span class="badge badge-forest">3–14 Days</span>
+          </div>
+          <h3>Custom Vacation Packages</h3>
+          <p>Design your perfect Kenya adventure — mix safaris, beaches, treks and cultural experiences. We handle everything from flights to last-minute logistics.</p>
+          <ul class="tfc-includes">
+            <li>✅ Personalized itinerary</li>
+            <li>✅ All accommodation & meals</li>
+            <li>✅ Transport throughout</li>
+            <li>✅ Dedicated travel concierge</li>
+          </ul>
+          <div class="tfc-footer">
+            <div class="tfc-price">From <strong>$400</strong><span>/person</span></div>
+            <button class="btn-primary" onclick="openTourModal('Custom Vacation Package')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section" style="background:var(--ivory);">
+  <div class="section-inner">
+    <div class="section-label">Our Promise</div>
+    <h2 class="section-title">Why Choose WildPath?</h2>
+    <div class="gold-divider"></div>
+    <div class="standards-grid">
+      <div class="standard-item reveal"><span>🏅</span><div><h4>Licensed & Certified</h4><p>All our guides are licensed by the Kenya Tourism Board and certified in first aid and wilderness safety.</p></div></div>
+      <div class="standard-item reveal delay-1"><span>🚗</span><div><h4>Premium Fleet</h4><p>Well-maintained 4×4 Land Cruisers and pop-up roofs for the ultimate game-viewing experience.</p></div></div>
+      <div class="standard-item reveal delay-2"><span>💰</span><div><h4>Transparent Pricing</h4><p>No hidden charges — what you see is what you pay. Flexible payment plans available.</p></div></div>
+      <div class="standard-item reveal delay-3"><span>📞</span><div><h4>24/7 Support</h4><p>Round-the-clock customer support via WhatsApp and phone for the duration of your trip.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK MODAL -->
+<div class="modal-overlay" id="tourBookModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('tourBookModal')">✕</button>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:4px;">Book a Tour</h3>
+    <p id="modalTourName" style="color:var(--gold-dark);font-weight:600;margin-bottom:20px;">—</p>
+    <form id="tourModalForm">
+      <input type="hidden" name="tour" id="modalTourInput">
+      <div class="form-row">
+        <div class="form-group"><label>Name</label><input class="form-control" name="name" type="text" required placeholder="Your name"></div>
+        <div class="form-group"><label>Email</label><input class="form-control" name="email" type="email" required placeholder="your@email.com"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone</label><input class="form-control" name="phone" type="tel" placeholder="+254…"></div>
+        <div class="form-group"><label>Travel Date</label><input class="form-control" name="date" type="date" required></div>
+      </div>
+      <div class="form-group"><label>Guests</label><input class="form-control" name="guests" type="number" min="1" max="30" placeholder="2"></div>
+      <div class="form-group"><label>Message</label><textarea class="form-control" name="message" rows="2" placeholder="Any special requests…"></textarea></div>
+      <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Confirm Enquiry</button>
+    </form>
+  </div>
+</div>
+
+<!-- FLOATING -->
+<div class="floating-btns">
+  <button class="float-btn float-scroll-top" id="scrollTop">↑</button>
+  <a class="float-btn float-whatsapp" href="https://wa.me/254707998759?text=Hi%20WildPath!%20I'm%20interested%20in%20booking%20a%20tour." target="_blank">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+<div class="toast" id="globalToast"></div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo"><div class="logo-icon">🦁</div> WildPath Adventures</div>
+      <p class="footer-desc">Kenya's most trusted safari and adventure company. Creating lifelong memories since 2020.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Our Tours</h4>
+      <ul class="footer-links">
+        <li><a href="#">Maasai Mara Safari</a></li>
+        <li><a href="#">Mt Kenya Trek</a></li>
+        <li><a href="#">Diani Beach</a></li>
+        <li><a href="#">Cycling Tours</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-item"><span>📞</span><span>+254 707 998 759</span></div>
+      <div class="footer-contact-item"><span>✉️</span><span>info@wildpathadventures.com</span></div>
+      <div class="footer-contact-item"><span>📍</span><span>Nairobi, Kenya</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 WildPath Adventures. All rights reserved.</span>
+    <span>Proudly Kenyan 🇰🇪</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+// Filter tabs
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.tour-full-card').forEach(card => {
+      const match = filter === 'all' || card.dataset.cat === filter;
+      card.style.display = match ? 'flex' : 'none';
+    });
+  });
+});
+
+// Tour booking modal
+function openTourModal(tourName) {
+  document.getElementById('modalTourName').textContent = tourName;
+  document.getElementById('modalTourInput').value = tourName;
+  openModal('tourBookModal');
+}
+
+initBookingForm('tourModalForm', 'tourBookModal');
+</script>
+</body>
+</html>

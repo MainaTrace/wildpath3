@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WildPath Adventures — Luxury Safaris in Kenya</title>
+<meta name="description" content="WildPath Adventures offers luxury safari, hiking, beach and cycling experiences across Kenya. Book your unforgettable African adventure today.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="index.css">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<!-- ════════════ NAVBAR ════════════ -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="navbar-logo">
+    <div class="logo-icon">🦁</div>
+    WildPath Adventures
+  </a>
+  <ul class="navbar-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="tours.html">Tours</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="#" class="nav-book-btn" onclick="openModal('bookingModal');return false;">Book Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+  <a href="index.html">Home</a>
+  <a href="tours.html">Tours</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="#" class="btn-primary" style="margin-top:10px;" onclick="document.getElementById('mobileNav').classList.remove('open');openModal('bookingModal');return false;">Book Now</a>
+</div>
+
+<!-- ════════════ HERO ════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span>🌍</span> Nairobi, Kenya's #1 Safari Company
+    </div>
+    <h1 class="hero-title">
+      Explore Kenya<br><em>The Wild Way</em>
+    </h1>
+    <p class="hero-sub">Unforgettable safaris, mountain treks, beach escapes & cycling adventures — crafted for those who seek the extraordinary.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary hero-cta" onclick="openModal('bookingModal');return false;">🦁 Book Your Safari</a>
+      <a href="tours.html" class="btn-outline">Explore Tours →</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><strong data-counter="900" data-suffix="+">900+</strong><span>Happy Clients</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><strong data-counter="200" data-suffix="+">200+</strong><span>Tours Done</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><strong>5★</strong><span>Rated Service</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ════════════ INTRO STRIP ════════════ -->
+<div class="intro-strip">
+  <div class="strip-item">🦁 Big Five Safaris</div>
+  <div class="strip-divider">◆</div>
+  <div class="strip-item">🏔️ Mt Kenya Treks</div>
+  <div class="strip-divider">◆</div>
+  <div class="strip-item">🏖️ Diani Beach</div>
+  <div class="strip-divider">◆</div>
+  <div class="strip-item">🚴 Cycling Tours</div>
+  <div class="strip-divider">◆</div>
+  <div class="strip-item">✨ Custom Packages</div>
+</div>
+
+<!-- ════════════ WHY US ════════════ -->
+<section class="section" id="why-us">
+  <div class="section-inner">
+    <div class="section-label">Why WildPath</div>
+    <h2 class="section-title">Africa's Wild,<br>Delivered Flawlessly</h2>
+    <div class="gold-divider"></div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🧭</div>
+        <h3>Expert Guides</h3>
+        <p>Licensed naturalist guides with deep knowledge of Kenya's ecosystems, wildlife, and culture.</p>
+      </div>
+      <div class="why-card reveal delay-1">
+        <div class="why-icon">🛡️</div>
+        <h3>Safety First</h3>
+        <p>Fully insured, well-maintained 4×4 fleet with 24/7 emergency support for complete peace of mind.</p>
+      </div>
+      <div class="why-card reveal delay-2">
+        <div class="why-icon">🌿</div>
+        <h3>Eco-Conscious</h3>
+        <p>We practice responsible, sustainable tourism that benefits local communities and wildlife conservation.</p>
+      </div>
+      <div class="why-card reveal delay-3">
+        <div class="why-icon">✏️</div>
+        <h3>Tailored for You</h3>
+        <p>Every itinerary is customized to your pace, interests, and budget — from solo to group adventures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ FEATURED TOURS ════════════ -->
+<section class="section tours-section" id="tours">
+  <div class="section-inner">
+    <div class="section-label">Our Experiences</div>
+    <h2 class="section-title">Signature Adventures</h2>
+    <div class="gold-divider"></div>
+    <p class="section-desc">Handcrafted journeys across Kenya's most spectacular landscapes — each one a story waiting to be told.</p>
+
+    <div class="tours-grid">
+      <div class="tour-card reveal">
+        <div class="tour-img-wrap">
+          <img src="maasaimara.jpg" alt="Maasai Mara Safari" onerror="this.src='https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=600&q=80'">
+          <div class="tour-badge">Most Popular</div>
+        </div>
+        <div class="tour-body">
+          <div class="tour-meta"><span>📍 Maasai Mara</span><span>🕐 3–7 Days</span></div>
+          <h3>Maasai Mara Safari</h3>
+          <p>Witness the Great Migration and track the Big Five in Kenya's most iconic wildlife reserve.</p>
+          <div class="tour-footer">
+            <div class="tour-price">From <strong>$350</strong><span>/person</span></div>
+            <button class="btn-primary" onclick="openBookingModal('Maasai Mara Safari')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card reveal delay-1">
+        <div class="tour-img-wrap">
+          <img src="mt kenya.jpg" alt="Mt Kenya Trek" onerror="this.src='https://images.unsplash.com/photo-1605640840605-14ac1855827b?w=600&q=80'">
+        </div>
+        <div class="tour-body">
+          <div class="tour-meta"><span>📍 Mt Kenya</span><span>🕐 3–5 Days</span></div>
+          <h3>Mt Kenya Trek</h3>
+          <p>Challenge yourself on Africa's second-highest peak with breathtaking glaciers and moorlands.</p>
+          <div class="tour-footer">
+            <div class="tour-price">From <strong>$280</strong><span>/person</span></div>
+            <button class="btn-primary" onclick="openBookingModal('Mt Kenya Trek')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card reveal delay-2">
+        <div class="tour-img-wrap">
+          <img src="diani.jpg" alt="Diani Beach" onerror="this.src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80'">
+        </div>
+        <div class="tour-body">
+          <div class="tour-meta"><span>📍 Diani Beach</span><span>🕐 2–5 Days</span></div>
+          <h3>Diani Beach Escape</h3>
+          <p>Relax on Kenya's whitest sand beaches with crystal-clear Indian Ocean waters and water sports.</p>
+          <div class="tour-footer">
+            <div class="tour-price">From <strong>$200</strong><span>/person</span></div>
+            <button class="btn-primary" onclick="openBookingModal('Diani Beach Escape')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tour-card reveal delay-3">
+        <div class="tour-img-wrap">
+          <img src="path.jpg" alt="Cycling Adventure" onerror="this.src='https://images.unsplash.com/photo-1520637836862-4d197d17c93a?w=600&q=80'">
+        </div>
+        <div class="tour-body">
+          <div class="tour-meta"><span>📍 Nairobi & Beyond</span><span>🕐 Half / Full Day</span></div>
+          <h3>🚴 Cycling Adventure</h3>
+          <p>Guided e-bike tours through Karura Forest, Tigoni tea farms, and scenic Nairobi trails.</p>
+          <div class="tour-footer">
+            <div class="tour-price">From <strong>$40</strong><span>/person</span></div>
+            <button class="btn-primary" onclick="openBookingModal('Cycling Adventure')">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:42px;">
+      <a href="tours.html" class="btn-outline" style="color:var(--text-dark);border-color:var(--gold-dark);">View All Tours →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ STATS BAND ════════════ -->
+<div class="stats-band">
+  <div class="stats-inner">
+    <div class="stat-item"><span data-counter="900" data-suffix="+">900+</span><p>Happy Clients</p></div>
+    <div class="stat-item"><span data-counter="200" data-suffix="+">200+</span><p>Tours Completed</p></div>
+    <div class="stat-item"><span>5★</span><p>Customer Rating</p></div>
+    <div class="stat-item"><span>5+</span><p>Years Experience</p></div>
+  </div>
+</div>
+
+<!-- ════════════ BOOKING FORM ════════════ -->
+<section class="section booking-section" id="booking">
+  <div class="booking-inner">
+    <div class="booking-left reveal">
+      <div class="section-label">Ready to Go?</div>
+      <h2 class="section-title" style="color:var(--white);">Book Your<br>Dream Safari</h2>
+      <div class="gold-divider"></div>
+      <p style="color:rgba(255,255,255,0.75);margin-bottom:30px;line-height:1.75;">
+        Fill in the form and our team will craft a personalised itinerary for you within 24 hours. No commitment, just a conversation.
+      </p>
+      <div class="booking-contacts">
+        <a href="https://wa.me/254707998759?text=Hi%20WildPath!%20I'd%20like%20to%20book%20a%20safari." target="_blank" class="booking-contact-btn whatsapp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us
+        </a>
+        <a href="mailto:info@wildpathadventures.com" class="booking-contact-btn email">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          Send Email
+        </a>
+      </div>
+    </div>
+    <div class="booking-right reveal delay-2">
+      <form id="bookingForm" class="booking-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bName">Full Name *</label>
+            <input class="form-control" id="bName" name="name" type="text" placeholder="Jane Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="bCountry">Country *</label>
+            <input class="form-control" id="bCountry" name="country" type="text" placeholder="USA" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bEmail">Email *</label>
+            <input class="form-control" id="bEmail" name="email" type="email" placeholder="jane@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="bPhone">Phone / WhatsApp</label>
+            <input class="form-control" id="bPhone" name="phone" type="tel" placeholder="+1 234 567 8901">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bTour">Preferred Tour *</label>
+            <select class="form-control" id="bTour" name="tour" required>
+              <option value="" disabled selected>Select a tour…</option>
+              <option>Maasai Mara Safari</option>
+              <option>Mt Kenya Trek</option>
+              <option>Amboseli Safari</option>
+              <option>Diani Beach Escape</option>
+              <option>Nairobi National Park</option>
+              <option>Lake Nakuru Safari</option>
+              <option>Cycling Adventure</option>
+              <option>Custom Vacation Package</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bDate">Travel Date *</label>
+            <input class="form-control" id="bDate" name="date" type="date" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bGuests">No. of Guests</label>
+            <input class="form-control" id="bGuests" name="guests" type="number" min="1" max="50" placeholder="2">
+          </div>
+          <div class="form-group">
+            <label for="bBudget">Budget Range</label>
+            <select class="form-control" id="bBudget" name="budget">
+              <option value="" disabled selected>Select range…</option>
+              <option>Under $200 / person</option>
+              <option>$200–$400 / person</option>
+              <option>$400–$700 / person</option>
+              <option>$700–$1,000 / person</option>
+              <option>$1,000+ / person</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="bMessage">Special Requests</label>
+          <textarea class="form-control" id="bMessage" name="message" rows="3" placeholder="Dietary needs, accessibility requirements, special occasions…"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:16px;font-size:1rem;">
+          Send Booking Request 🦁
+        </button>
+        <p style="font-size:0.8rem;color:var(--text-light);text-align:center;margin-top:10px;">
+          📲 We reply within 24 hours · No payment required to enquire
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ PAYMENTS ════════════ -->
+<section class="section payments-section">
+  <div class="section-inner" style="text-align:center;">
+    <div class="section-label" style="justify-content:center;">Secure Payments</div>
+    <h2 class="section-title">Flexible Payment Options</h2>
+    <div class="gold-divider" style="margin:14px auto 40px;"></div>
+    <div class="payments-grid">
+      <div class="payment-item reveal"><div class="payment-icon">📱</div><span>M-PESA</span></div>
+      <div class="payment-item reveal delay-1"><div class="payment-icon">💳</div><span>Visa</span></div>
+      <div class="payment-item reveal delay-2"><div class="payment-icon">💳</div><span>Mastercard</span></div>
+      <div class="payment-item reveal delay-3"><div class="payment-icon">🅿️</div><span>PayPal</span></div>
+      <div class="payment-item reveal delay-4"><div class="payment-icon">🏦</div><span>Bank Transfer</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ TESTIMONIALS ════════════ -->
+<section class="section testimonials-section" id="reviews">
+  <div class="section-inner">
+    <div class="section-label" style="justify-content:center;">Client Reviews</div>
+    <h2 class="section-title" style="text-align:center;">What Our Adventurers Say</h2>
+    <div class="gold-divider" style="margin:14px auto 50px;"></div>
+    <div class="testimonials-track" id="testimonialsTrack">
+      <div class="testimonial-card">
+        <div class="tcard-stars">★★★★★</div>
+        <p>"The Maasai Mara safari was the best experience of our honeymoon. WildPath took care of every single detail — absolutely flawless."</p>
+        <div class="tcard-author"><strong>James & Lillian</strong> · UK</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="tcard-stars">★★★★★</div>
+        <p>"Professional guides, beautiful camps, and jaw-dropping wildlife. WildPath is the real deal for Kenya safaris."</p>
+        <div class="tcard-author"><strong>Sarah M.</strong> · USA</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="tcard-stars">★★★★★</div>
+        <p>"Mt Kenya trek was challenging but magical. The guides were knowledgeable and incredibly supportive throughout."</p>
+        <div class="tcard-author"><strong>Michael B.</strong> · Germany</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="tcard-stars">★★★★★</div>
+        <p>"Amboseli with Kilimanjaro backdrop — photos don't do it justice. Worth every single penny."</p>
+        <div class="tcard-author"><strong>Maria P.</strong> · Spain</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="tcard-stars">★★★★★</div>
+        <p>"Very organized, safe, and worth every dollar. Kids absolutely loved the Nairobi National Park day trip."</p>
+        <div class="tcard-author"><strong>Daniel K.</strong> · Canada</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="tcard-stars">★★★★★</div>
+        <p>"Cycling through Tigoni's tea farms was unexpected and brilliant. A hidden gem of a tour!"</p>
+        <div class="tcard-author"><strong>Peter O.</strong> · Netherlands</div>
+      </div>
+    </div>
+    <div class="testimonials-controls">
+      <button class="tctl-btn" id="tPrev" aria-label="Previous">←</button>
+      <div class="tctl-dots" id="tDots"></div>
+      <button class="tctl-btn" id="tNext" aria-label="Next">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo"><div class="logo-icon">🦁</div> WildPath Adventures</div>
+      <p class="footer-desc">Kenya's most trusted safari and adventure company. Creating lifelong memories since 2020.</p>
+      <div class="footer-social">
+        <a href="#" class="social-icon" aria-label="Facebook">𝐟</a>
+        <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+        <a href="#" class="social-icon" aria-label="Twitter">𝕏</a>
+        <a href="https://wa.me/254707998759" class="social-icon" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Our Tours</h4>
+      <ul class="footer-links">
+        <li><a href="tours.html">Maasai Mara Safari</a></li>
+        <li><a href="tours.html">Mt Kenya Trek</a></li>
+        <li><a href="tours.html">Amboseli Safari</a></li>
+        <li><a href="tours.html">Diani Beach</a></li>
+        <li><a href="tours.html">Cycling Tours</a></li>
+        <li><a href="tours.html">Custom Packages</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="tours.html">All Tours</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#" onclick="openModal('bookingModal');return false;">Book Now</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <div class="footer-contact-item"><span>📍</span><span>Nairobi, Kenya</span></div>
+      <div class="footer-contact-item"><span>📞</span><a href="tel:+254707998759" style="color:inherit;">+254 707 998 759</a></div>
+      <div class="footer-contact-item"><span>✉️</span><a href="mailto:info@wildpathadventures.com" style="color:inherit;">info@wildpathadventures.com</a></div>
+      <div class="footer-contact-item"><span>⏰</span><span>Mon–Sun: 7am – 8pm EAT</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 WildPath Adventures. All rights reserved.</span>
+    <span>Proudly Kenyan 🇰🇪</span>
+  </div>
+</footer>
+
+<!-- ════════════ BOOKING MODAL (Quick Book) ════════════ -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('bookingModal')">✕</button>
+    <div style="text-align:center;margin-bottom:22px;">
+      <div style="font-size:2.2rem;margin-bottom:8px;">🦁</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--text-dark);margin-bottom:6px;">Book a Tour</h3>
+      <p style="color:var(--text-mid);font-size:0.9rem;">Fill in your details — we'll reply within 24 hours with a personalised quote.</p>
+    </div>
+    <form id="modalBookingForm" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input class="form-control" name="name" type="text" placeholder="Jane Doe" required>
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input class="form-control" name="email" type="email" placeholder="jane@email.com" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone / WhatsApp</label>
+          <input class="form-control" name="phone" type="tel" placeholder="+1 234 567 890">
+        </div>
+        <div class="form-group">
+          <label>Country</label>
+          <input class="form-control" name="country" type="text" placeholder="USA">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Tour</label>
+          <select class="form-control" name="tour" id="modalTourSelect">
+            <option value="">Select a tour (optional)…</option>
+            <option>Maasai Mara Safari</option>
+            <option>Mt Kenya Trek</option>
+            <option>Amboseli Safari</option>
+            <option>Diani Beach Escape</option>
+            <option>Nairobi National Park</option>
+            <option>Lake Nakuru Safari</option>
+            <option>Cycling Adventure</option>
+            <option>Custom Vacation Package</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Travel Date</label>
+          <input class="form-control" name="date" type="date">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>No. of Guests</label>
+          <input class="form-control" name="guests" type="number" min="1" max="50" placeholder="2">
+        </div>
+        <div class="form-group">
+          <label>Budget Range</label>
+          <select class="form-control" name="budget">
+            <option value="">Select…</option>
+            <option>Under $200 / person</option>
+            <option>$200–$400 / person</option>
+            <option>$400–$700 / person</option>
+            <option>$700+ / person</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea class="form-control" name="message" rows="3" placeholder="Tell us about your dream trip, special requirements…"></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:15px;font-size:1rem;">
+        Send Booking Request 🦁
+      </button>
+      <p style="font-size:0.78rem;color:var(--text-light);text-align:center;margin-top:10px;">
+        📲 Confirms via WhatsApp · No payment required to enquire
+      </p>
+    </form>
+  </div>
+</div>
+
+<!-- ════════════ FLOATING BUTTONS ════════════ -->
+<div class="floating-btns">
+  <button class="float-btn float-scroll-top" id="scrollTop" aria-label="Back to top">↑</button>
+  <a class="float-btn float-whatsapp" href="https://wa.me/254707998759?text=Hi%20WildPath!%20I%27d%20like%20to%20book%20a%20tour." target="_blank" aria-label="WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+</div>
+
+<div class="toast" id="globalToast"></div>
+
+<script src="main.js"></script>
+<script>
+// Hero slideshow
+const bgImages = ['path.jpg','maasaimara.jpg','ion.jpg','diani.jpg','mt kenya.jpg','flamingo.jpg'];
+let bgIdx = 0;
+const heroBg = document.getElementById('heroBg');
+function cycleBg() {
+  heroBg.style.backgroundImage = `url('${bgImages[bgIdx]}')`;
+  bgIdx = (bgIdx + 1) % bgImages.length;
+}
+cycleBg();
+setInterval(cycleBg, 6000);
+
+// Testimonials slider
+const track = document.getElementById('testimonialsTrack');
+const cards = track.querySelectorAll('.testimonial-card');
+const dotsContainer = document.getElementById('tDots');
+let tIdx = 0;
+let perSlide = window.innerWidth < 768 ? 1 : window.innerWidth < 1024 ? 2 : 3;
+
+function buildDots() {
+  dotsContainer.innerHTML = '';
+  const pages = Math.ceil(cards.length / perSlide);
+  for (let i = 0; i < pages; i++) {
+    const d = document.createElement('button');
+    d.className = 'tctl-dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => { tIdx = i * perSlide; renderSlide(); });
+    dotsContainer.appendChild(d);
+  }
+}
+
+function renderSlide() {
+  cards.forEach((c, i) => {
+    c.style.display = (i >= tIdx && i < tIdx + perSlide) ? 'block' : 'none';
+  });
+  dotsContainer.querySelectorAll('.tctl-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === Math.floor(tIdx / perSlide));
+  });
+}
+
+document.getElementById('tNext').addEventListener('click', () => {
+  tIdx = (tIdx + perSlide) % cards.length; renderSlide();
+});
+document.getElementById('tPrev').addEventListener('click', () => {
+  tIdx = (tIdx - perSlide + cards.length) % cards.length; renderSlide();
+});
+
+buildDots(); renderSlide();
+window.addEventListener('resize', () => {
+  perSlide = window.innerWidth < 768 ? 1 : window.innerWidth < 1024 ? 2 : 3;
+  tIdx = 0; buildDots(); renderSlide();
+});
+setInterval(() => { tIdx = (tIdx + perSlide) % cards.length; renderSlide(); }, 8000);
+
+// Open booking modal and pre-select tour
+function openBookingModal(tourName) {
+  if (tourName) {
+    const sel = document.getElementById('modalTourSelect');
+    if (sel) {
+      for (let opt of sel.options) {
+        if (opt.text === tourName) { sel.value = opt.value || opt.text; break; }
+      }
+    }
+  }
+  openModal('bookingModal');
+}
+
+// Wire forms
+initBookingForm('bookingForm');
+initBookingForm('modalBookingForm', 'bookingModal');
+</script>
+</body>
+</html>
